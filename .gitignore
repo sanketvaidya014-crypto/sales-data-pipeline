@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/incoming/*
+data/processed/
+data/rejected/
+data/failed/
+data/exports/
+data/reports/
+data/*.db
+logs/
+!data/incoming/.gitkeep

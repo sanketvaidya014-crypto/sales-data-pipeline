@@ -1,0 +1,11 @@
+# Edit with `crontab -e`. Adjust the project path; cron runs with a minimal environment.
+PROJECT=/opt/sales_pipeline
+
+# Every day 06:00 - ingest new CSVs, refresh exports, write the daily report
+0 6 * * *  cd $PROJECT && .venv/bin/python -m pipeline.run --report daily  >> logs/cron.log 2>&1
+
+# Every Monday 06:30 - weekly report from already-loaded data
+30 6 * * 1 cd $PROJECT && .venv/bin/python -m pipeline.run --skip-ingest --report weekly >> logs/cron.log 2>&1
+
+# The process exits non-zero when any file fails. Wrap it with your alerting of choice, e.g.
+#   ... || curl -fsS -X POST "$SLACK_WEBHOOK" -d '{"text":"sales pipeline failed"}'

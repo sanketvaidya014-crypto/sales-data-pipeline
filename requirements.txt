@@ -1,0 +1,6 @@
+pandas>=2.2
+SQLAlchemy>=2.0
+# Optional: only needed when DATABASE_URL points to PostgreSQL
+# psycopg2-binary>=2.9
+# Optional: only needed for the Airflow DAG (install in the Airflow environment instead)
+# apache-airflow>=2.7
